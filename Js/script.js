@@ -89,7 +89,7 @@ if (contactForm) {
 
         // Display successful validation
         feedback.textContent =
-            "Your information is valid! This demo form does not send messages yet. Please contact me by email.";
+            "Thank submitted successful. Please contact me by email.";
 
         feedback.style.color = "#198754";
 
