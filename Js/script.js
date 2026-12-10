@@ -1,25 +1,26 @@
 
 /* MIKIALE PORTFOLIO JAVASCRIPT */
 
-/* 1. Copyright year */
+/* 1. AUTOMATIC COPYRIGHT YEAR */
 const currentYearElement = document.getElementById("currentYear");
 
 if (currentYearElement) {
     currentYearElement.textContent = new Date().getFullYear();
 }
 
-/* 2. Time-based greeting */
+/* 2. TIME-BASED GREETING */
 const heroContent = document.querySelector(".hero-content");
 
 if (heroContent) {
     const hour = new Date().getHours();
-
-    let greeting = "Good evening!";
+    let greeting;
 
     if (hour < 12) {
         greeting = "Good morning!";
     } else if (hour < 18) {
         greeting = "Good afternoon!";
+    } else {
+        greeting = "Good evening!";
     }
 
     const greetingElement = document.createElement("p");
@@ -35,7 +36,7 @@ if (heroContent) {
     }
 }
 
-/* 3. Contact form validation */
+/* 3. CONTACT FORM VALIDATION */
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
@@ -69,39 +70,25 @@ if (contactForm) {
     });
 }
 
-/* 4. Mobile navigation */
+/* 4. MOBILE NAVIGATION */
 const navbarMenu = document.getElementById("navbarMenu");
 
 document.querySelectorAll(".navbar-nav .nav-link").forEach(function(link) {
     link.addEventListener("click", function() {
-        if (navbarMenu &&
+        if (
+            navbarMenu &&
             navbarMenu.classList.contains("show") &&
-            window.bootstrap) {
-
+            window.bootstrap
+        ) {
             bootstrap.Collapse.getOrCreateInstance(navbarMenu).hide();
         }
     });
 });
 
-/* 5. Dark and light mode */
+/* 5. DARK AND LIGHT MODE */
 const themeToggle = document.getElementById("themeToggle");
 
-function updateThemeButton() {
-    if (!themeToggle) return;
-
-    const darkMode = document.body.classList.contains("dark-mode");
-
-    themeToggle.innerHTML = darkMode
-        ? '<i class="bi bi-sun-fill"></i><span>Light</span>'
-        : '<i class="bi bi-moon-stars-fill"></i><span>Dark</span>';
-
-    themeToggle.setAttribute(
-        "aria-label",
-        darkMode ? "Switch to light mode" : "Switch to dark mode"
-    );
-}
-
-/* Load previously selected theme */
+/* Read the saved theme */
 let savedTheme = "light";
 
 try {
@@ -110,13 +97,37 @@ try {
     savedTheme = "light";
 }
 
+/* Apply saved theme */
 if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
 }
 
-updateThemeButton();
+/* Update button text and icon */
+function updateThemeButton() {
+    if (!themeToggle) return;
 
-/* Switch theme when clicked */
+    const isDark = document.body.classList.contains("dark-mode");
+
+    if (isDark) {
+        themeToggle.innerHTML =
+            '<i class="bi bi-sun-fill"></i> <span>Light</span>';
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+    } else {
+        themeToggle.innerHTML =
+            '<i class="bi bi-moon-stars-fill"></i> <span>Dark</span>';
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+    }
+}
+
+/* Switch themes when button is clicked */
 if (themeToggle) {
     themeToggle.addEventListener("click", function() {
         document.body.classList.toggle("dark-mode");
@@ -127,7 +138,10 @@ if (themeToggle) {
                 : "light";
 
         try {
-            localStorage.setItem("mikialePortfolioTheme", selectedTheme);
+            localStorage.setItem(
+                "mikialePortfolioTheme",
+                selectedTheme
+            );
         } catch (error) {
             // Theme switching still works without browser storage
         }
@@ -135,3 +149,6 @@ if (themeToggle) {
         updateThemeButton();
     });
 }
+
+/* Set correct button when page loads */
+updateThemeButton();
