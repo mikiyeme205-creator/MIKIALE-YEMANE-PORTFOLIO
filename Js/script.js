@@ -150,5 +150,32 @@ if (themeToggle) {
     });
 }
 
+
 /* Set correct button when page loads */
 updateThemeButton();
+
+/* TEMPORARY ANDROID DEBUG TEST */
+const debugBox = document.createElement("pre");
+
+debugBox.style.cssText = `
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 999999;
+    background: black;
+    color: lime;
+    padding: 12px;
+    font-size: 13px;
+    white-space: pre-wrap;
+`;
+
+debugBox.textContent =
+    "JavaScript: LOADED\n" +
+    "Theme button: " +
+    (document.getElementById("themeToggle") ? "FOUND" : "NOT FOUND") +
+    "\nBody: " +
+    (document.body ? "FOUND" : "NOT FOUND");
+
+document.body.appendChild(debugBox);
+
