@@ -249,3 +249,157 @@ a { text-decoration: none; }
   .footer-socials { justify-content: flex-start; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* =====================================================
+   DARK AND LIGHT MODE
+   MIKIALE YEMANE PORTFOLIO
+   ===================================================== */
+
+
+/* Dark/light mode button */
+
+.theme-toggle {
+    margin-left: 12px;
+    border: 1px solid var(--gold);
+    color: var(--navy);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+
+/* Main dark theme colors */
+
+body.dark-mode {
+    --navy: #edf1f2;
+    --cream: #202a30;
+    --white: #172127;
+    --sand: #303c43;
+    --text: #c0cbd0;
+    --border: rgba(224,184,141,0.22);
+    --shadow: 0 12px 32px rgba(0,0,0,0.25);
+
+    background: #172127;
+    color: #edf1f2;
+}
+
+
+/* Navigation bar */
+
+body.dark-mode #mainNavbar {
+    background: rgba(23,33,39,0.98);
+}
+
+body.dark-mode .navbar-toggler {
+    border-color: rgba(224,184,141,0.4);
+}
+
+body.dark-mode .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+
+/* Hero section */
+
+body.dark-mode .hero-section {
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(197,139,85,0.12),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #202a30 0%,
+            #26343b 100%
+        );
+}
+
+
+/* Cards */
+
+body.dark-mode .floating-card,
+body.dark-mode .detail-card,
+body.dark-mode .skill-card,
+body.dark-mode .project-card,
+body.dark-mode .contact-card {
+    background: #202a30;
+    color: #edf1f2;
+}
+
+
+/* Text colors */
+
+body.dark-mode .detail-card p,
+body.dark-mode .project-tags span,
+body.dark-mode .form-label {
+    color: #edf1f2;
+}
+
+body.dark-mode .project-tags span {
+    background: #303c43;
+}
+
+
+/* Contact form */
+
+body.dark-mode .form-control {
+    background: #26343b;
+    color: #edf1f2;
+    border-color: rgba(224,184,141,0.3);
+}
+
+body.dark-mode .form-control::placeholder {
+    color: #aab7bd;
+}
+
+body.dark-mode .form-control:focus {
+    background: #26343b;
+}
+
+
+/* Buttons */
+
+body.dark-mode .btn-outline-custom {
+    color: #edf1f2;
+    border-color: rgba(237,241,242,0.45);
+}
+
+body.dark-mode .btn-outline-custom:hover {
+    background: #edf1f2;
+    color: #172127;
+}
+
+
+/* Theme toggle in dark mode */
+
+body.dark-mode .theme-toggle {
+    color: #edf1f2;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background: var(--gold);
+    color: #172127;
+}
+
+
+/* Mobile theme button */
+
+@media (max-width: 991px) {
+
+    .theme-toggle {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+}
