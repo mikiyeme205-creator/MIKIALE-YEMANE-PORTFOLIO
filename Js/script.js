@@ -85,10 +85,31 @@ document.querySelectorAll(".navbar-nav .nav-link").forEach(function(link) {
     });
 });
 
+
 /* 5. DARK AND LIGHT MODE */
+
 const themeToggle = document.getElementById("themeToggle");
 
-/* Read the saved theme */
+// Apply the selected theme
+function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    if (themeToggle) {
+        if (theme === "dark") {
+            themeToggle.innerHTML =
+                '<i class="bi bi-sun-fill"></i> <span>Light</span>';
+
+            themeToggle.setAttribute("aria-label", "Switch to light mode");
+        } else {
+            themeToggle.innerHTML =
+                '<i class="bi bi-moon-stars-fill"></i> <span>Dark</span>';
+
+            themeToggle.setAttribute("aria-label", "Switch to dark mode");
+        }
+    }
+}
+
+// Load the saved theme
 let savedTheme = "light";
 
 try {
@@ -97,85 +118,21 @@ try {
     savedTheme = "light";
 }
 
-/* Apply saved theme */
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-}
+applyTheme(savedTheme);
 
-/* Update button text and icon */
-function updateThemeButton() {
-    if (!themeToggle) return;
-
-    const isDark = document.body.classList.contains("dark-mode");
-
-    if (isDark) {
-        themeToggle.innerHTML =
-            '<i class="bi bi-sun-fill"></i> <span>Light</span>';
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
-    } else {
-        themeToggle.innerHTML =
-            '<i class="bi bi-moon-stars-fill"></i> <span>Dark</span>';
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-    }
-}
-
-/* Switch themes when button is clicked */
+// Switch theme when clicked
 if (themeToggle) {
-    themeToggle.addEventListener("click", function() {
-        document.body.classList.toggle("dark-mode");
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("dark-mode")
+            ? "light"
+            : "dark";
 
-        const selectedTheme =
-            document.body.classList.contains("dark-mode")
-                ? "dark"
-                : "light";
+        applyTheme(newTheme);
 
         try {
-            localStorage.setItem(
-                "mikialePortfolioTheme",
-                selectedTheme
-            );
+            localStorage.setItem("mikialePortfolioTheme", newTheme);
         } catch (error) {
-            // Theme switching still works without browser storage
+            console.log("Theme preference could not be saved.");
         }
-
-        updateThemeButton();
     });
 }
-
-
-/* Set correct button when page loads */
-updateThemeButton();
-
-/* TEMPORARY ANDROID DEBUG TEST */
-const debugBox = document.createElement("pre");
-
-debugBox.style.cssText = `
-    position: fixed;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-    z-index: 999999;
-    background: black;
-    color: lime;
-    padding: 12px;
-    font-size: 13px;
-    white-space: pre-wrap;
-`;
-
-debugBox.textContent =
-    "JavaScript: LOADED\n" +
-    "Theme button: " +
-    (document.getElementById("themeToggle") ? "FOUND" : "NOT FOUND") +
-    "\nBody: " +
-    (document.body ? "FOUND" : "NOT FOUND");
-
-document.body.appendChild(debugBox);
-
